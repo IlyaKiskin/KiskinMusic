@@ -174,7 +174,7 @@
       document.getElementById("tb-" + x).classList.toggle("active", x === t);
     });
   }
-
+  switchTab("lords");
   async function loadData(manual = false) {
     if (!GIST_ID || GIST_ID.includes("ВСТАВЬ")) return;
     try {
