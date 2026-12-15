@@ -206,7 +206,8 @@
     const fn = PATTERNS[style] || PATTERNS.none;
     const raw = fn(color, op);
     if (!raw) return "none";
-    return `url("data:image/svg+xml,${raw.replace(/#/g, "%23").replace(/</g, "%3C").replace(/>/g, "%3E")}")`;
+    const safe = raw.replace(/'/g, "%27").replace(/#/g, "%23").replace(/</g, "%3C").replace(/>/g, "%3E");
+    return `url('data:image/svg+xml,${safe}')`;
   }
 
   const NOTE_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M9 3v12.26A3.99 3.99 0 0 0 7 14.7c-2.21 0-4 1.57-4 3.5S4.79 21.7 7 21.7s4-1.57 4-3.5V8.4l8-1.8v6.66a3.99 3.99 0 0 0-2-.56c-2.21 0-4 1.57-4 3.5s1.79 3.5 4 3.5 4-1.57 4-3.5V3L9 5.7V3z"/></svg>';
